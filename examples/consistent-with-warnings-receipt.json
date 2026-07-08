@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-warnings-0003",
+  "task_id": "task_d31994d376a616b55f62dcc50254753f",
+  "generated_at": "2026-07-09T14:10:00Z",
+  "verdict": "CONSISTENT_WITH_WARNINGS",
+  "dimensions": {
+    "lifecycle_integrity": {
+      "status": "PASS",
+      "summary": "Valid chain; status backed.",
+      "checks": [
+        { "id": "lifecycle.events_present", "result": "PASS" },
+        { "id": "lifecycle.single_task", "result": "PASS" },
+        { "id": "lifecycle.transition_chain", "result": "PASS" },
+        { "id": "lifecycle.status_backed", "result": "PASS" }
+      ]
+    },
+    "evidence_availability": {
+      "status": "WARN",
+      "summary": "CID retrievable, but only from a single gateway after retries.",
+      "checks": [
+        { "id": "evidence.cid_present", "result": "PASS" },
+        { "id": "evidence.retrievable", "result": "WARN", "detail": "One gateway succeeded; others timed out." },
+        { "id": "evidence.envelope_wellformed", "result": "PASS" }
+      ]
+    },
+    "anchor_match": {
+      "status": "PASS",
+      "summary": "Anchor matches.",
+      "checks": [
+        { "id": "anchor.memo_present", "result": "PASS" },
+        { "id": "anchor.hash_match", "result": "PASS" }
+      ]
+    },
+    "reward_linkage": {
+      "status": "PASS",
+      "summary": "Reward reconciles.",
+      "checks": [
+        { "id": "reward.tx_present", "result": "PASS" },
+        { "id": "reward.amount_reconciles", "result": "PASS" },
+        { "id": "reward.recipient_matches", "result": "PASS" }
+      ]
+    }
+  },
+  "limitations": [
+    { "cannot_verify": "long-term evidence persistence", "reason": "gateway availability may change over time" },
+    { "cannot_verify": "reviewer scoring rationale", "reason": "private, not in public data" }
+  ]
+}

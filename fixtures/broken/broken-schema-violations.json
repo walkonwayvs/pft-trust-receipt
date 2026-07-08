@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "broken-0003",
+  "task_id": "not-a-valid-task-id",
+  "generated_at": "2026-07-09T14:22:00Z",
+  "verdict": "LOOKS_FINE_TO_ME",
+  "dimensions": {
+    "lifecycle_integrity": { "status": "PASS", "checks": [ { "id": "lifecycle.events_present", "result": "PASS" } ] },
+    "evidence_availability": { "status": "PASS", "checks": [ { "id": "evidence.cid_present", "result": "PASS" } ] },
+    "anchor_match": { "status": "PASS", "checks": [ { "id": "anchor.memo_present", "result": "PASS" } ] }
+  },
+  "limitations": [ { "cannot_verify": "x", "reason": "y" } ]
+}

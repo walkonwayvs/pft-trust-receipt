@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-consistent-0001",
+  "task_id": "task_331e57836b8de46d50d1601b81370581",
+  "generated_at": "2026-07-09T14:00:00Z",
+  "verdict": "CONSISTENT",
+  "dimensions": {
+    "lifecycle_integrity": {
+      "status": "PASS",
+      "summary": "Events form a valid chain; displayed Rewarded status backed by a terminal reward event.",
+      "checks": [
+        { "id": "lifecycle.events_present", "result": "PASS" },
+        { "id": "lifecycle.single_task", "result": "PASS" },
+        { "id": "lifecycle.transition_chain", "result": "PASS" },
+        { "id": "lifecycle.status_backed", "result": "PASS", "detail": "Rewarded backed by reward event." }
+      ]
+    },
+    "evidence_availability": {
+      "status": "PASS",
+      "summary": "Evidence CID retrievable; envelope well-formed.",
+      "checks": [
+        { "id": "evidence.cid_present", "result": "PASS" },
+        { "id": "evidence.retrievable", "result": "PASS", "detail": "Fetched from public gateway." },
+        { "id": "evidence.envelope_wellformed", "result": "PASS" }
+      ]
+    },
+    "anchor_match": {
+      "status": "PASS",
+      "summary": "Anchored hash matches retrieved content.",
+      "checks": [
+        { "id": "anchor.memo_present", "result": "PASS" },
+        { "id": "anchor.hash_match", "result": "PASS" }
+      ]
+    },
+    "reward_linkage": {
+      "status": "PASS",
+      "summary": "Reward amount and recipient reconcile with on-chain tx.",
+      "checks": [
+        { "id": "reward.tx_present", "result": "PASS" },
+        { "id": "reward.amount_reconciles", "result": "PASS", "detail": "4000 PFT matches." },
+        { "id": "reward.recipient_matches", "result": "PASS" }
+      ]
+    }
+  },
+  "limitations": [
+    { "cannot_verify": "reviewer scoring rationale", "reason": "private, not in public data" },
+    { "cannot_verify": "decrypted evidence truth", "reason": "content correctness not inspectable" },
+    { "cannot_verify": "Sybil eligibility", "reason": "identity uniqueness not public" }
+  ],
+  "producers": [
+    { "name": "pft-task-audit", "url": "https://github.com/walkonwayvs/pft-task-audit", "dimension": "lifecycle_integrity" },
+    { "name": "pft-task-audit", "url": "https://github.com/walkonwayvs/pft-task-audit", "dimension": "reward_linkage" },
+    { "name": "pft-evidence-anchor", "url": "https://github.com/walkonwayvs/pft-evidence-anchor", "dimension": "evidence_availability" },
+    { "name": "pft-evidence-anchor", "url": "https://github.com/walkonwayvs/pft-evidence-anchor", "dimension": "anchor_match" }
+  ],
+  "input_fingerprint": "9f2c1a7b4e0d63558a1c2f9e7b6d4a3c8e5f0b1d2a3c4e5f6a7b8c9d0e1f2a3b"
+}

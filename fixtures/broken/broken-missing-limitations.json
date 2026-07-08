@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "broken-0001",
+  "task_id": "task_00000000000000000000000000000001",
+  "generated_at": "2026-07-09T14:20:00Z",
+  "verdict": "CONSISTENT",
+  "dimensions": {
+    "lifecycle_integrity": { "status": "PASS", "checks": [ { "id": "lifecycle.events_present", "result": "PASS" } ] },
+    "evidence_availability": { "status": "PASS", "checks": [ { "id": "evidence.cid_present", "result": "PASS" } ] },
+    "anchor_match": { "status": "PASS", "checks": [ { "id": "anchor.memo_present", "result": "PASS" } ] },
+    "reward_linkage": { "status": "PASS", "checks": [ { "id": "reward.tx_present", "result": "PASS" } ] }
+  },
+  "limitations": []
+}

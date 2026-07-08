@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-insufficient-0004",
+  "task_id": "task_70e31d5600000000000000000000abcd",
+  "generated_at": "2026-07-09T14:15:00Z",
+  "verdict": "INSUFFICIENT_PUBLIC_EVIDENCE",
+  "dimensions": {
+    "lifecycle_integrity": {
+      "status": "PASS",
+      "summary": "Valid chain; status backed.",
+      "checks": [
+        { "id": "lifecycle.events_present", "result": "PASS" },
+        { "id": "lifecycle.single_task", "result": "PASS" },
+        { "id": "lifecycle.transition_chain", "result": "PASS" },
+        { "id": "lifecycle.status_backed", "result": "PASS" }
+      ]
+    },
+    "evidence_availability": {
+      "status": "UNVERIFIABLE",
+      "summary": "No evidence CID present in public data for this task.",
+      "checks": [
+        { "id": "evidence.cid_present", "result": "UNVERIFIABLE", "detail": "Task exposes no CID; nothing to retrieve." }
+      ]
+    },
+    "anchor_match": {
+      "status": "UNVERIFIABLE",
+      "summary": "No CID to anchor; cannot check.",
+      "checks": [
+        { "id": "anchor.memo_present", "result": "UNVERIFIABLE", "detail": "No evidence to anchor." }
+      ]
+    },
+    "reward_linkage": {
+      "status": "PASS",
+      "summary": "Reward tx present and reconciles.",
+      "checks": [
+        { "id": "reward.tx_present", "result": "PASS" },
+        { "id": "reward.amount_reconciles", "result": "PASS" },
+        { "id": "reward.recipient_matches", "result": "PASS" }
+      ]
+    }
+  },
+  "limitations": [
+    { "cannot_verify": "evidence availability or anchoring", "reason": "no public evidence CID exposed for this task" },
+    { "cannot_verify": "reviewer scoring rationale", "reason": "private, not in public data" }
+  ]
+}

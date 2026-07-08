@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "receipt_id": "rcpt-inconsistent-0002",
+  "task_id": "task_c66958996a31a84e8b94d2d03b9fc8a9",
+  "generated_at": "2026-07-09T14:05:00Z",
+  "verdict": "INCONSISTENT",
+  "dimensions": {
+    "lifecycle_integrity": {
+      "status": "FAIL",
+      "summary": "Displayed status Refused has no backing refusal event (phantom status).",
+      "checks": [
+        { "id": "lifecycle.events_present", "result": "PASS" },
+        { "id": "lifecycle.single_task", "result": "PASS" },
+        { "id": "lifecycle.transition_chain", "result": "PASS" },
+        { "id": "lifecycle.status_backed", "result": "FAIL", "detail": "Refused shown; no refusal event in forensics." }
+      ]
+    },
+    "evidence_availability": {
+      "status": "PASS",
+      "summary": "Evidence CID retrievable.",
+      "checks": [
+        { "id": "evidence.cid_present", "result": "PASS" },
+        { "id": "evidence.retrievable", "result": "PASS" },
+        { "id": "evidence.envelope_wellformed", "result": "PASS" }
+      ]
+    },
+    "anchor_match": {
+      "status": "PASS",
+      "summary": "Anchor matches.",
+      "checks": [
+        { "id": "anchor.memo_present", "result": "PASS" },
+        { "id": "anchor.hash_match", "result": "PASS" }
+      ]
+    },
+    "reward_linkage": {
+      "status": "PASS",
+      "summary": "Reward reconciles.",
+      "checks": [
+        { "id": "reward.tx_present", "result": "PASS" },
+        { "id": "reward.amount_reconciles", "result": "PASS" },
+        { "id": "reward.recipient_matches", "result": "PASS" }
+      ]
+    }
+  },
+  "limitations": [
+    { "cannot_verify": "why the phantom status appeared", "reason": "internal routing/state logic not public" },
+    { "cannot_verify": "reviewer scoring rationale", "reason": "private, not in public data" }
+  ]
+}
